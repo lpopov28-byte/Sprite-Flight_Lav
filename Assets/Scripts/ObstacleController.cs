@@ -12,10 +12,13 @@ public class ObstacleController : MonoBehaviour
 {
     [Header("Initial Value Options")]
     [Tooltip("The maximum size of an obstacle")]
-    [Range(1.5f, 2.5f)]
+    [Range(0.4f, 0.6f)]
     [SerializeField] private float maxSize = 2.0f;
     [Tooltip("The minimum speed of an obstacle")]
     [Range(40f, 60f)]
+    [SerializeField] private float minSize = 0.5f;
+    [Tooltip("The maximum speed of an obstacle")]
+    [Range(1.5f, 2.5f)]
     [SerializeField] private float minSpeed = 50f;
     [Tooltip("The maximum speed of an obstacle")]
     [Range(100f, 200f)]
@@ -48,10 +51,6 @@ public class ObstacleController : MonoBehaviour
     }
 
       
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }  
+   
     
 }
