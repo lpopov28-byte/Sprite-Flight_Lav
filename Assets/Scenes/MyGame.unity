@@ -1372,6 +1372,7 @@ GameObject:
   - component: {fileID: 1587485474}
   - component: {fileID: 1587485473}
   - component: {fileID: 1587485475}
+  - component: {fileID: 1587485476}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1475,6 +1476,20 @@ PolygonCollider2D:
       - {x: 0.58778536, y: -0.80901694}
       - {x: 0.9510565, y: 0.30901712}
   m_UseDelaunayMesh: 1
+--- !u!114 &1587485476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587485472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7fcae083ecad49819be9237aada2729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  thrustForce: 2.5
+  explosionEffect: {fileID: 4815494436511425057, guid: a8a83a76f04834d5791ffa74318d25f8, type: 3}
 --- !u!1001 &1788976034
 PrefabInstance:
   m_ObjectHideFlags: 0
