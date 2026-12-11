@@ -11,22 +11,26 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
+
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float thrustForce = 2.5f;
     [SerializeField] private GameObject explosionEffect;
     Rigidbody2D playerRB;
+    AudioSource audioSource;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
        playerRB = GetComponent<Rigidbody2D>();
- 
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
     void Update()
     {
         MovePlayerToMouse();
+        
 
     }
     private void MovePlayerToMouse()
@@ -39,6 +43,11 @@ public class PlayerController : MonoBehaviour
             // Move player in direction of mouse
              transform.up = direction;
              playerRB.AddForce(direction * thrustForce);
+             if(!audioSource.isPlaying) audioSource.Play();
+            else
+            {
+                audioSource.Stop();
+            }
 
 
 
@@ -49,6 +58,7 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.gameOver = true;
         Destroy(gameObject);
+        GameManager.gameOver = true;
         Instantiate(explosionEffect, transform.position, transform.rotation);
 
     }
