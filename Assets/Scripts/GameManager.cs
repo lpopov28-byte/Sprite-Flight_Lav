@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         scoreText = uiDocument.rootVisualElement.Q<Label>("scoreLabel");
+        gameOver = false;
     }
 
     // Update is called once per frame
@@ -32,10 +33,11 @@ public class GameManager : MonoBehaviour
    
    private void Scorekeeper()
    {
+        Debug.Log(gameOver);
         if(!gameOver)
         {
-            score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
             elapsedTime += Time.deltaTime;
+            score = Mathf.FloorToInt(elapsedTime * scoreMultiplier);
             scoreText.text = "Score: " + score;
         }
    }
